@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New Tab</title>
+    <link rel="icon" id="favicon" href="icons/icon32.png" />
+    <link rel="stylesheet" href="newtab.css" />
+  </head>
+  <body>
+    <canvas id="world" aria-hidden="true"></canvas>
+    <canvas id="bokeh" aria-hidden="true"></canvas>
+
+    <main class="stage">
+      <!-- over the greeting and the tiles, under the search bar, which comes later at the same level -->
+      <div class="notes" id="notes" role="region" aria-label="Notes"></div>
+
+      <div class="masthead">
+        <div class="clock" id="clock" aria-live="off"></div>
+        <h1 class="greeting" id="greeting"></h1>
+      </div>
+
+      <div class="search">
+        <form class="composer glass" id="composer" autocomplete="off">
+          <svg class="composer-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 5 5" />
+          </svg>
+          <input id="query" name="q" type="text" placeholder="Search or type a URL" aria-label="Search or type a URL" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggest" />
+          <button type="submit" class="send" id="send" aria-label="Search" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </form>
+        <div class="suggest glass" id="suggest" role="listbox" aria-label="Suggestions" hidden></div>
+      </div>
+
+      <div class="links sc-scope sc-live" id="links">
+        <nav class="shortcuts" id="shortcuts" aria-label="Shortcuts"></nav>
+        <form class="link-form glass" id="linkForm" hidden autocomplete="off" aria-label="Add shortcut">
+          <input id="linkUrl" type="text" placeholder="Address, e.g. github.com" aria-label="Address" spellcheck="false" />
+          <input id="linkName" type="text" maxlength="40" placeholder="Name (optional)" aria-label="Name" spellcheck="false" />
+          <div class="link-form-actions">
+            <button type="button" class="pill" id="linkCancel">Cancel</button>
+            <button type="submit" class="pill primary">Add</button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <button type="button" class="note-add glass" id="noteAdd" aria-label="New note" title="New note (N)">
+      <!-- Heroicons v2 outline: pencil-square (MIT, heroicons.com) -->
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
+      </svg>
+    </button>
+
+    <button type="button" class="tweaks-toggle glass" id="tweaksToggle" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="tweaks">
+      <!-- Heroicons v2 outline: cog-6-tooth (MIT, heroicons.com) -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9.594 3.94c.09-.542.56-.94 1.11-.94h2.593c.55 0 1.02.398 1.11.94l.213 1.281c.063.374.313.686.645.87.074.04.147.083.22.127.325.196.72.257 1.075.124l1.217-.456a1.125 1.125 0 0 1 1.37.49l1.296 2.247a1.125 1.125 0 0 1-.26 1.431l-1.003.827c-.293.241-.438.613-.43.992a7.723 7.723 0 0 1 0 .255c-.008.378.137.75.43.991l1.004.827c.424.35.534.955.26 1.43l-1.298 2.247a1.125 1.125 0 0 1-1.369.491l-1.217-.456c-.355-.133-.75-.072-1.076.124a6.47 6.47 0 0 1-.22.128c-.331.183-.581.495-.644.869l-.213 1.281c-.09.543-.56.94-1.11.94h-2.594c-.55 0-1.019-.398-1.11-.94l-.213-1.281c-.062-.374-.312-.686-.644-.87a6.52 6.52 0 0 1-.22-.127c-.325-.196-.72-.257-1.076-.124l-1.217.456a1.125 1.125 0 0 1-1.369-.49l-1.297-2.247a1.125 1.125 0 0 1 .26-1.431l1.004-.827c.292-.24.437-.613.43-.991a6.932 6.932 0 0 1 0-.255c.007-.38-.138-.751-.43-.992l-1.004-.827a1.125 1.125 0 0 1-.26-1.43l1.297-2.247a1.125 1.125 0 0 1 1.37-.491l1.216.456c.356.133.751.072 1.076-.124.072-.044.146-.086.22-.128.332-.183.582-.495.644-.869l.214-1.28Z" />
+        <path d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+      </svg>
+    </button>
+
+    <dialog class="tweaks glass" id="tweaks" aria-labelledby="tweaksTitle">
+      <div class="tweaks-frame">
+        <header class="tweaks-head">
+          <div class="tweaks-heading">
+            <span class="tweaks-title" id="tweaksTitle">Settings</span>
+            <span class="tweaks-sub">Changes apply and save instantly</span>
+          </div>
+          <div class="tweaks-actions">
+            <button type="button" class="pill" id="tweaksPeek" title="Hold to see the page behind">Hold to peek</button>
+            <button type="button" class="pill" id="tweaksReset"></button>
+            <button type="button" class="pill icon" id="tweaksClose" aria-label="Close settings">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
+            </button>
+          </div>
+        </header>
+        <div class="tweaks-main">
+          <div class="tweaks-side">
+            <nav class="tweaks-nav" id="tweaksNav" role="tablist" aria-label="Settings sections" aria-orientation="vertical"></nav>
+            <p class="tweaks-tip">Press <kbd>1</kbd>–<kbd>9</kbd>, <kbd>0</kbd> to switch animals, <kbd>/</kbd> to search and <kbd>N</kbd> for a new note.</p>
+          </div>
+          <div class="tweaks-body" id="tweaksBody"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <script src="newtab.js"></script>
+  </body>
+</html>
